@@ -75,7 +75,7 @@
     {
       "id": "install",
       "name": "Install",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Inspect and install APK and split APK bundles with custom pm options",
       "asset": "install.zip",
       "default_installed": true
