@@ -6,17 +6,16 @@ Extensions in this repository are versioned and updated **independently** of Kir
 
 ## Structure
 
-- `index.json` — multi-module catalog read by Kirizuku's discovery and update checker.
-- `extensions/<id>/` — each module's `manifest.lua`, `init.lua`, and optional helper Lua files.
-- `scripts/build-zips.sh` — packages each module into `dist/<id>.zip`.
+- `index.v3.json` — the catalog that Kirizuku reads: every module, on extension API v3. Files has a repository of its own, [kirizuku-files](https://github.com/kasimeka/kirizuku-files).
+- `extensions/<id>/` — each module's `manifest.lua`, `init.lua`, optional helper Lua files, and its texts in `strings/` (English and simplified Chinese).
+- `scripts/build-zips.sh` — packages each module into `dist/<id>.kiri`, a zip.
 
 ## Making a Module Optional by Default
 
-Set `default_installed = false` in a module's `index.json` entry (and `manifest.lua` if bundled). Users can still add it at any time from **Manage extensions -> Available** or **Discover extensions**.
+Set `default_installed = false` in a module's `index.v3.json` entry (and `manifest.lua` if bundled). Users can still add it at any time from **Manage extensions -> Available** or **Discover extensions**.
 
 ## Cutting a Release
 
-```sh
-./scripts/build-zips.sh
-gh release create v1.0.1 dist/*.zip --title "v1.0.1" --notes "Changelog..."
-```
+Raise the version in `manifest.lua` and `index.v3.json`, then push a `v*` tag. The workflow builds the packages and attaches them to the release.
+
+Kirizuku before 2.3.0 runs only the extensions it has: these packages need extension API v3, and are not called `.zip` so that it does not offer them.

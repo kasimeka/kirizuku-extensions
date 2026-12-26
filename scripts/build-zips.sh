@@ -14,7 +14,7 @@ dist = pathlib.Path("dist")
 req_re = re.compile(r"""require\s*\(\s*["']lib\.([a-zA-Z0-9_./-]+)["']\s*\)""")
 
 for mod_dir in sorted(p for p in root.iterdir() if p.is_dir() and not p.name.startswith("_")):
-    out_zip = dist / f"{mod_dir.name}.zip"
+    out_zip = dist / f"{mod_dir.name}.kiri"
     referenced_libs = set()
     for lua_file in mod_dir.rglob("*.lua"):
         text = lua_file.read_text(encoding="utf-8")

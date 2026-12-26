@@ -1,18 +1,57 @@
 local ext = require("init")
 
+local function answers(calls, apply)
+  return function(namespace, name, args)
+    if namespace == "core" then
+      return args and args.key or ""
+    end
+    calls[name] = args
+    if name == "theme" then
+      return { source = "preset", dark = true, hex = "FF0000", style = "VIBRANT" }
+    elseif name == "styles" then
+      return {
+        { style = "VIBRANT", label = "Vibrant", roles = { primary = 1 }, palettes = { primary = { ["90"] = 1 } } },
+      }
+    elseif name == "wallpaper_seed" then
+      return { hex = "00FF00", argb = 0xFF00FF00, source = "system" }
+    end
+    return apply
+  end
+end
+
 return {
   ["loads monet theme state and renders valid screen"] = function(t)
-    t.with_host(function(slice, method)
-      if slice == "monet" and method == "read_setting" then
-        return { running = true, dark = true, source = "absent" }
-      elseif slice == "monet" and method == "preview_styles" then
-        return {}
-      end
-      return {}
-    end, function(host)
+    local calls = {}
+    t.with_host(answers(calls), function(host)
       host.mount(ext)
-      t.eq(host.get_state().loading, false)
+      local st = host.get_state()
+      t.eq(st.loading, false)
+      t.eq(st.running, true)
+      t.eq(st.applied_text, "#FF0000 · VIBRANT")
+      t.deep_eq(calls.styles, { hex = "FF0000", dark = true })
       t.eq(host.view(ext).type, "screen")
+      host.send(ext, { type = "click", id = "from_wallpaper" })
+      t.eq(host.get_state().seed_hex, "00FF00")
     end)
+  end,
+
+  ["applying tells confirmed, unconfirmed and failed apart"] = function(t)
+    for _, case in ipairs({
+      { answer = { confirmed = true }, text = "Applied. The system changes its colors in a moment.", error = false },
+      {
+        answer = { confirmed = false },
+        text = "Written, but the setting reads back as something else. Another app may have changed it.",
+        error = true,
+      },
+      { answer = t.fail("failed"), text = "The shell couldn’t write the setting.", error = true },
+    }) do
+      local calls = {}
+      t.with_host(answers(calls, case.answer), function(host)
+        host.mount(ext)
+        host.send(ext, { type = "click", id = "apply" })
+        t.deep_eq(calls.apply_preset, { hex = "FF0000", style = "VIBRANT" })
+        t.deep_eq(host.get_state().notice, { text = case.text, error = case.error })
+      end)
+    end
   end,
 }

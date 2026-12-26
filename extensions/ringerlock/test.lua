@@ -2,25 +2,21 @@ local ext = require("init")
 
 return {
   ["renders status screen and refreshes via host call"] = function(t)
-    local prev_call = kiri.call
     local calls = 0
-    kiri.call = function(slice, method)
-      if slice == "ringer" and method == "status" then
+    t.with_host(function(namespace, name, args)
+      if namespace == "ringer" and name == "status" then
         calls = calls + 1
-        return { supported = true, enabled = true, locked = false, current_mode = "NORMAL", held_mode = "NONE", shizuku_running = true }
+        return { supported = true, enabled = true, locked = false, has_work = true, shizuku_running = true }
       end
-      return false
-    end
-    local ok, err = pcall(function()
-      local st = ext.init()
-      t.eq(st.supported, true)
-      t.eq(ext.view(st).type, "screen")
-      st = ext.update(st, { type = "click", id = "refresh" })
+      return args and args.key or ""
+    end, function(host)
+      host.mount(ext)
+      t.eq(host.get_state().supported, true)
+      t.eq(host.view(ext).type, "screen")
+      host.send(ext, { type = "click", id = "refresh" })
       t.eq(calls, 2)
+      t.eq(ext.is_supported(), true)
+      t.eq(ext.is_active(), true)
     end)
-    kiri.call = prev_call
-    if not ok then
-      error(err, 0)
-    end
   end,
 }

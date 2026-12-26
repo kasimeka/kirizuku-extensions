@@ -1,22 +1,81 @@
 local ext = require("init")
 
-return {
-  ["initializes shell session and renders valid screen"] = function(t)
-    t.with_host(function(slice, method)
-      if slice == "shell" and method == "init_session" then
-        return {
-          uid = 2000,
-          running = false,
-          shizuku_running = true,
-          cwd = "/sdcard",
-          cursor = 0,
-          lines = {},
-        }
+local function reading(next, lines)
+  return { uid = 2000, running = false, shizuku_running = true, cwd = "/sdcard", next = next, lines = lines }
+end
+
+local function line(id)
+  return { id = id, text = "line " .. id, kind = "output" }
+end
+
+local function answers(t, calls, overrides)
+  local prefs = {}
+  local values = {
+    open = reading(2, { line(0), line(1) }),
+    poll = reading(3, { line(2) }),
+    run = { cleared = false },
+    suggestions = { { label = "ls", detail = "", insert = "ls ", kind = "command" } },
+    complete = "ls ",
+    library = t.page({
+      { command = "pm clear <package>", description = "", variables = { { name = "package", is_package = true } } },
+    }),
+    installed = t.page({ { user_id = 0, package_name = "com.example.a", label = "Alpha" } }),
+  }
+  for name, value in pairs(overrides or {}) do
+    values[name] = value
+  end
+  return function(namespace, name, args)
+    if namespace == "core" then
+      return args and args.key or ""
+    elseif namespace == "prefs" then
+      if name == "set" then
+        prefs[args.key] = args.value
       end
-      return {}
-    end, function(host)
+      return prefs[args.key]
+    end
+    calls[name] = args
+    return values[name]
+  end
+end
+
+return {
+  ["a command runs, its output is added once and it is remembered"] = function(t)
+    local calls = {}
+    t.with_host(answers(t, calls), function(host)
       host.mount(ext)
+      t.eq(#host.get_state().lines, 2)
       t.eq(host.view(ext).type, "screen")
+      host.send(ext, { type = "change", id = "field", value = "ls" })
+      host.send(ext, { type = "click", id = "sugg:1" })
+      t.eq(host.get_state().field, "ls ")
+      host.send(ext, { type = "click", id = "run_cmd" })
+      t.eq(calls.run.command, "ls")
+      t.eq(#host.get_state().lines, 3)
+      t.eq(host.get_state().cursor, 3)
+      host.send(ext, { type = "click", id = "open_history" })
+      t.eq(host.get_state().history[1].command, "ls")
+    end)
+  end,
+
+  ["a refused command stays in the field"] = function(t)
+    t.with_host(answers(t, {}, { run = t.fail("denied", "not allowed") }), function(host)
+      host.mount(ext)
+      host.send(ext, { type = "change", id = "field", value = "id" })
+      host.send(ext, { type = "click", id = "run_cmd" })
+      t.eq(host.toasts[1], "not allowed")
+      t.eq(host.get_state().field, "id")
+    end)
+  end,
+
+  ["the library fills in a package that is picked"] = function(t)
+    t.with_host(answers(t, {}), function(host)
+      host.mount(ext)
+      host.send(ext, { type = "click", id = "open_library" })
+      host.send(ext, { type = "click", id = "lib:1" })
+      host.send(ext, { type = "click", id = "pick_var:package" })
+      host.send(ext, { type = "click", id = "pick_pkg:1" })
+      host.send(ext, { type = "click", id = "vars:confirm" })
+      t.eq(host.get_state().field, "pm clear com.example.a")
     end)
   end,
 }

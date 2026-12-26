@@ -1,0 +1,270 @@
+{
+  "modules": [
+    {
+      "id": "accessibility",
+      "name": "Accessibility",
+      "version": "1.1.0",
+      "description": "Toggle accessibility services and keep locked ones enabled",
+      "asset": "accessibility.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "无障碍",
+          "description": "开关无障碍服务，并让锁定的服务保持启用"
+        }
+      }
+    },
+    {
+      "id": "activities",
+      "name": "Activities",
+      "version": "1.2.0",
+      "description": "Launch hidden activities, save favorites, and build or send intents",
+      "asset": "activities.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "Activity",
+          "description": "启动隐藏的 Activity、保存收藏，以及构建或发送 intent"
+        }
+      }
+    },
+    {
+      "id": "appops",
+      "name": "App ops",
+      "version": "1.2.0",
+      "description": "Inspect and change per-app and per-permission operation modes",
+      "asset": "appops.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "应用操作",
+          "description": "按应用和按权限查看并更改操作模式"
+        }
+      }
+    },
+    {
+      "id": "autostart",
+      "name": "Block autostart",
+      "version": "1.2.0",
+      "description": "Deny RUN_ANY_IN_BACKGROUND for selected apps",
+      "asset": "autostart.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "禁止自启动",
+          "description": "对所选应用拒绝 RUN_ANY_IN_BACKGROUND"
+        }
+      }
+    },
+    {
+      "id": "deviceinfo",
+      "name": "Device info",
+      "version": "1.2.0",
+      "description": "Battery, health, history charts, thermal zones, CPU, and Shizuku diagnostics",
+      "asset": "deviceinfo.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "设备信息",
+          "description": "电池、健康状态、历史图表、温度区域、CPU 和 Shizuku 诊断"
+        }
+      }
+    },
+    {
+      "id": "display",
+      "name": "Display",
+      "version": "1.1.0",
+      "description": "Override screen resolution, density, and refresh rate bounds",
+      "asset": "display.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "显示",
+          "description": "覆盖屏幕分辨率、密度和刷新率上下限"
+        }
+      }
+    },
+    {
+      "id": "firewall",
+      "name": "Firewall",
+      "version": "1.2.0",
+      "description": "Block mobile data or all network access per app and user",
+      "asset": "firewall.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "防火墙",
+          "description": "按应用和用户阻止移动数据或所有网络访问"
+        }
+      }
+    },
+    {
+      "id": "forcedark",
+      "name": "Force dark mode",
+      "version": "1.1.0",
+      "description": "Hold HWUI force dark switches while selected apps are in front",
+      "asset": "forcedark.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "强制深色模式",
+          "description": "所选应用在前台时保持开启 HWUI 强制深色开关"
+        }
+      }
+    },
+    {
+      "id": "install",
+      "name": "Install",
+      "version": "1.2.0",
+      "description": "Inspect and install APK and split APK bundles with custom pm options",
+      "asset": "install.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "安装",
+          "description": "使用自定义 pm 选项查看并安装 APK 和拆分 APK 包"
+        }
+      }
+    },
+    {
+      "id": "log",
+      "name": "Log",
+      "version": "1.1.0",
+      "description": "View app logs, stream live logcat capture, and share saved sessions",
+      "asset": "log.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "日志",
+          "description": "查看应用日志、实时捕获 logcat，并分享已保存的会话"
+        }
+      }
+    },
+    {
+      "id": "mergesplits",
+      "name": "Merge split APK",
+      "version": "1.1.0",
+      "description": "Combine APKS, APKM, or XAPK bundles into one signed APK",
+      "asset": "mergesplits.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "合并拆分 APK",
+          "description": "将 APKS、APKM 或 XAPK 包合并为一个已签名的 APK"
+        }
+      }
+    },
+    {
+      "id": "monet",
+      "name": "Monet",
+      "version": "1.2.0",
+      "description": "Customize Material You seed color and platform palette style",
+      "asset": "monet.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "Monet",
+          "description": "自定义 Material You 种子颜色和平台调色板样式"
+        }
+      }
+    },
+    {
+      "id": "power",
+      "name": "Power",
+      "version": "1.1.0",
+      "description": "Reboot, recovery, bootloader, shut down, or turn off the screen",
+      "asset": "power.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "电源",
+          "description": "重启、进入 Recovery 或 Bootloader、关机或关闭屏幕"
+        }
+      }
+    },
+    {
+      "id": "powerthermal",
+      "name": "Performance & throttling",
+      "version": "1.2.0",
+      "description": "Android/MIUI performance modes, CPU frequency caps, thermal telemetry, and sconfig",
+      "asset": "powerthermal.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "性能与降频",
+          "description": "Android/MIUI 性能模式、CPU 频率上限、温度遥测和 sconfig"
+        }
+      }
+    },
+    {
+      "id": "quicktiles",
+      "name": "Quick tiles",
+      "version": "1.1.0",
+      "description": "Choose which Kirizuku Quick Settings tiles appear in the system picker",
+      "asset": "quicktiles.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "快捷磁贴",
+          "description": "选择哪些 Kirizuku 快捷设置磁贴显示在系统选择器中"
+        }
+      }
+    },
+    {
+      "id": "ringerlock",
+      "name": "Sound lock",
+      "version": "1.1.0",
+      "description": "Keep ringer mode unchanged while locked (Android 15+)",
+      "asset": "ringerlock.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "声音锁",
+          "description": "锁定时保持铃声模式不变（Android 15+）"
+        }
+      }
+    },
+    {
+      "id": "rotation",
+      "name": "Rotation",
+      "version": "1.1.0",
+      "description": "Per-app orientation override (Auto, Portrait, Landscape)",
+      "asset": "rotation.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "旋转",
+          "description": "按应用覆盖屏幕方向（自动、竖屏、横屏）"
+        }
+      }
+    },
+    {
+      "id": "shell",
+      "name": "Shell",
+      "version": "1.2.0",
+      "description": "Interactive Shizuku shell with history, bookmarks, library, and autocomplete",
+      "asset": "shell.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "Shell",
+          "description": "交互式 Shizuku shell，支持历史记录、书签、命令库和自动补全"
+        }
+      }
+    },
+    {
+      "id": "wifipasswords",
+      "name": "Wi-Fi passwords",
+      "version": "1.1.0",
+      "description": "View saved Wi-Fi passwords, connect, forget, and back up/restore networks",
+      "asset": "wifipasswords.kiri",
+      "default_installed": true,
+      "translations": {
+        "zh-Hans": {
+          "name": "Wi-Fi 密码",
+          "description": "查看已保存的 Wi-Fi 密码、连接、忘记，以及备份/恢复网络"
+        }
+      }
+    }
+  ]
+}
