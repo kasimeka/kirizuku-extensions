@@ -50,8 +50,13 @@ local function load_all()
 end
 
 local function open_op_apps(op)
+  local st0 = kiri.state()
+  st0.chosen_op = op
+  st0.op_loading = true
+  st0.op_modes = {}
+  st0.op_search = ""
+  kiri.commit(st0)
   kiri.spawn(function()
-    local st0 = kiri.state()
     local req_apps = {}
     for _, a in ipairs(st0.apps or {}) do
       if not a.removed then
@@ -67,11 +72,12 @@ local function open_op_apps(op)
       end
     end
     local st = kiri.state()
-    st.chosen_op = op
-    st.op_modes = modes
-    st.op_search = ""
-    st.op_shizuku = status and status.running == true
-    kiri.commit(st)
+    if st.chosen_op and st.chosen_op.name == op.name then
+      st.op_loading = false
+      st.op_modes = modes
+      st.op_shizuku = status and status.running == true
+      kiri.commit(st)
+    end
   end)
 end
 
@@ -197,6 +203,10 @@ local function render_op_apps(state)
       hint = t("search_apps"),
     }),
   }
+  if state.op_loading then
+    items[#items + 1] = ui.loading({})
+    return ui.list({ items = items })
+  end
   if not state.op_shizuku then
     items[#items + 1] = ui.note({ text = t("app_ops_needs_shizuku"), error = true })
   end
@@ -473,7 +483,6 @@ return {
           local pins = kiri.await("pins", "all")
           local st = kiri.state()
           st.pins = pins or {}
-    st.sort_pins = pins or {}
           kiri.commit(st)
         end)
       elseif id:sub(1, 4) == "app:" then

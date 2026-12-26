@@ -19,7 +19,7 @@
     {
       "id": "appops",
       "name": "App ops",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "description": "Inspect and change per-app and per-permission operation modes",
       "asset": "appops.zip",
       "default_installed": true
