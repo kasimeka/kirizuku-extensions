@@ -157,6 +157,10 @@ return {
       t.truthy(screen.breadcrumbs ~= nil)
       t.truthy(screen.fab_menu ~= nil)
       t.truthy(screen.drawer ~= nil)
+      t.eq(screen.body.type, "list")
+      t.eq(#screen.body.items, 2)
+      t.eq(screen.body.items[1].child.headline, "Docs")
+      t.eq(screen.body.items[2].child.headline, "notes.txt")
 
       host.send(ext, { type = "change", id = "sort_asc", value = false })
       host.send(ext, { type = "change", id = "search", value = "note" })
