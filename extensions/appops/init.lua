@@ -315,7 +315,7 @@ return {
   init = function()
     load_all()
     return {
-      tab = 0,
+      tab = 1,
       loading = true,
       apps = {},
       ops = {},
