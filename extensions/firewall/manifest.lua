@@ -2,7 +2,7 @@
 return {
   id = "firewall",
   name = "Firewall",
-  version = "1.1.1",
+  version = "1.1.2",
   description = "Block mobile data or all network access per app and user",
   icon = "outlined.shield",
   api = 1,

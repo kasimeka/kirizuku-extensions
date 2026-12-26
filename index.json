@@ -11,7 +11,7 @@
     {
       "id": "activities",
       "name": "Activities",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Launch hidden activities, save favorites, and build or send intents",
       "asset": "activities.zip",
       "default_installed": true
@@ -19,7 +19,7 @@
     {
       "id": "appops",
       "name": "App ops",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "description": "Inspect and change per-app and per-permission operation modes",
       "asset": "appops.zip",
       "default_installed": true
@@ -59,7 +59,7 @@
     {
       "id": "firewall",
       "name": "Firewall",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "description": "Block mobile data or all network access per app and user",
       "asset": "firewall.zip",
       "default_installed": true
