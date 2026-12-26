@@ -51,9 +51,10 @@
     {
       "id": "files",
       "name": "Files",
-      "version": "1.0.0",
+      "version": "2.1.1",
       "description": "Browse, preview, archive, and manage files with Shizuku shell access",
       "asset": "files.zip",
+      "api": 2,
       "default_installed": true
     },
     {
