@@ -1,7 +1,7 @@
 return {
   id = "appops",
   name = "App ops",
-  version = "1.1.2",
+  version = "1.1.3",
   description = "Inspect and change per-app and per-permission operation modes",
   icon = "outlined.admin_panel_settings",
   api = 1,

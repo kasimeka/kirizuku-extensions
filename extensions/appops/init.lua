@@ -91,17 +91,16 @@ local function count_selected(sel)
   return n
 end
 
-local function build_mode_chips(prefix, current_mode, enabled)
-  local chips = {}
+local function build_mode_chips(prefix, current_mode, _enabled)
+  local options = {}
   for _, m in ipairs(MODES) do
-    chips[#chips + 1] = ui.filter_chip({
-      id = prefix .. ":" .. m.value,
-      label = t(m.key),
-      selected = current_mode == m.value,
-      enabled = enabled,
-    })
+    options[#options + 1] = { value = m.value, label = t(m.key) }
   end
-  return ui.flow_row({ children = chips, spacing_dp = 6 })
+  return ui.segmented_choice({
+    id = prefix,
+    selected = current_mode,
+    options = options,
+  })
 end
 
 local function render_apps_tab(state)
@@ -354,6 +353,33 @@ return {
         state.op_search = ev.value or ""
       elseif ev.id == "sort" then
         state.sort = ev.value or "name"
+      elseif ev.id == "bulk_mode" and state.bulk then
+        state.bulk.mode = ev.value
+      elseif ev.id:sub(1, 8) == "setmode|" then
+        local rest = ev.id:sub(9)
+        local p1 = rest:find("|", 1, true)
+        if p1 then
+          local op_name = rest:sub(1, p1 - 1)
+          local k = rest:sub(p1 + 1)
+          local mode = ev.value or "default"
+          local uid, pkg = split_key(k)
+          local prev = state.op_modes[k]
+          state.op_modes[k] = mode
+          kiri.spawn(function()
+            local ok = kiri.await("appops", "set_op", {
+              user_id = uid,
+              package_name = pkg,
+              op = op_name,
+              mode = mode,
+            })
+            if not ok then
+              local st = kiri.state()
+              st.op_modes[k] = prev
+              kiri.commit(st)
+              kiri.toast(t("app_action_failed"))
+            end
+          end)
+        end
       end
       return state
     end
