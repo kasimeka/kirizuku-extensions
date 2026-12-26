@@ -152,6 +152,16 @@ function M.with_host(handler, fn)
   }
 
   kiri.await = function(slice, method, args)
+    local contracts = __kiri_contracts
+    if contracts and slice ~= nil then
+      local methods = contracts[slice]
+      if not methods then
+        error("unknown capability slice: " .. tostring(slice), 2)
+      end
+      if not methods[method] then
+        error("unknown " .. tostring(slice) .. " method: " .. tostring(method), 2)
+      end
+    end
     if handler then
       return handler(slice, method, args)
     end

@@ -4,7 +4,7 @@ return {
   ["loads thermal telemetry snapshot and renders valid screen"] = function(t)
     t.with_host(function(slice, method)
       if slice == "power.thermal" and method == "read_telemetry" then
-        return { status = "ok", telemetry = { sconfig = 0, clusters = {}, sensors = {} } }
+        return { status = "ok", telemetry = { sconfig = 0, clusters = {}, sensors = {}, throttle = { kind = "none" } } }
       end
       return true
     end, function(host)
