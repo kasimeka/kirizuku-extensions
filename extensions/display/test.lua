@@ -12,6 +12,8 @@ return {
           max_hz = "120",
           modes = { 60, 90, 120 },
         }
+      elseif slice == "core" and method == "shizuku_status" then
+        return { running = true, uid = 2000 }
       end
       return true
     end, function(host)

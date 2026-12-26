@@ -10,6 +10,8 @@ return {
         }
       elseif slice == "forcedark" and method == "status" then
         return { enabled = true, running = true, apps = { "com.example.b" } }
+      elseif slice == "core" and method == "shizuku_status" then
+        return { running = true, uid = 2000 }
       end
       return true
     end, function(host)

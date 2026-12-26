@@ -15,6 +15,10 @@ return {
             { id = "com.b/.Svc", label = "Macro", app_label = "Helper", enabled = false },
           },
         }
+      elseif slice == "core" and method == "shizuku_status" then
+        return { running = true, uid = 2000 }
+      elseif slice == "core" and (method == "i18n" or method == "i18n_plural") then
+        return args and args.key or ""
       end
       return true
     end, function(host)

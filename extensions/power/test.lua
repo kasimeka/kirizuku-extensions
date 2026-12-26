@@ -6,6 +6,8 @@ return {
     t.with_host(function(slice, method, args)
       if slice == "power.actions" then
         invoked = { method = method, args = args }
+      elseif slice == "core" and method == "shizuku_status" then
+        return { running = true, uid = 2000 }
       end
       return true
     end, function(host)

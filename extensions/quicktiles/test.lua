@@ -10,6 +10,8 @@ return {
         }
       elseif slice == "quicktiles" and method == "set_tile_enabled" then
         toggled = args
+      elseif slice == "core" and method == "shizuku_status" then
+        return { running = true, uid = 2000 }
       end
       return true
     end, function(host)

@@ -7,6 +7,8 @@ return {
         return { { package_name = "com.example.a", label = "Alpha" } }
       elseif slice == "rotation" and method == "status" then
         return { supported = true, enabled = true, running = true, modes = { ["com.example.a"] = "portrait" } }
+      elseif slice == "core" and method == "shizuku_status" then
+        return { running = true, uid = 2000 }
       end
       return true
     end, function(host)
