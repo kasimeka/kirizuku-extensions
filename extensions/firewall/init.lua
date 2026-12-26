@@ -1,24 +1,9 @@
 local ui = kiri.ui
+local apps_lib = require("lib.apps")
 
-local function app_key(user_id, pkg)
-  return tostring(user_id) .. ":" .. pkg
-end
-
-local function split_key(key)
-  local sep = string.find(key, ":", 1, true)
-  if sep == nil then
-    return 0, key
-  end
-  return tonumber(string.sub(key, 1, sep - 1)) or 0, string.sub(key, sep + 1)
-end
-
-local function key_set(list)
-  local set = {}
-  for _, entry in ipairs(list or {}) do
-    set[app_key(entry.user_id, entry.package_name)] = true
-  end
-  return set
-end
+local app_key = apps_lib.app_key
+local split_key = apps_lib.split_key
+local key_set = apps_lib.pins_to_set
 
 local function load_all()
   kiri.spawn(function()

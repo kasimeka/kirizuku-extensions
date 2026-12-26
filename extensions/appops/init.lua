@@ -1,5 +1,7 @@
 local ui = kiri.ui
 local t = kiri.i18n
+local apps_lib = require("lib.apps")
+local CURATED_OPS = require("ops")
 
 local MODES = {
   { value = "default", key = "default_label" },
@@ -8,26 +10,9 @@ local MODES = {
   { value = "deny", key = "deny" },
 }
 
-local function app_key(user_id, pkg)
-  return tostring(user_id) .. ":" .. pkg
-end
-
-local function is_pinned(pins, user_id, pkg)
-  local k = app_key(user_id, pkg)
-  for _, p in ipairs(pins or {}) do
-    if app_key(p.user_id or 0, p.package_name or "") == k then
-      return true
-    end
-  end
-  return false
-end
-
-local function matches_query(app, q)
-  if q == "" then
-    return true
-  end
-  return (app.label or ""):lower():find(q, 1, true) ~= nil or (app.package_name or ""):lower():find(q, 1, true) ~= nil
-end
+local app_key = apps_lib.app_key
+local is_pinned = apps_lib.is_pinned
+local matches_query = apps_lib.matches_query
 
 local function sort_apps(list, order, pins)
   local out = {}
@@ -53,12 +38,11 @@ end
 local function load_all()
   kiri.spawn(function()
     local apps = kiri.await("apps.read", "list_installed_copies")
-    local ops = kiri.await("appops", "list_curated_ops")
     local pins = kiri.await("pins", "all")
     local st = kiri.state()
     st.loading = false
     st.apps = apps or {}
-    st.ops = ops or {}
+    st.ops = CURATED_OPS
     st.pins = pins or {}
     kiri.commit(st)
   end)
@@ -468,6 +452,20 @@ return {
         end
       elseif id:sub(1, 4) == "pin:" then
         local uid, pkg = split_key(id:sub(5))
+        local k = app_key(uid, pkg)
+        local next_pins = {}
+        local removed = false
+        for _, p in ipairs(state.pins or {}) do
+          if app_key(p.user_id or 0, p.package_name or "") == k then
+            removed = true
+          else
+            next_pins[#next_pins + 1] = p
+          end
+        end
+        if not removed then
+          next_pins[#next_pins + 1] = { user_id = uid, package_name = pkg }
+        end
+        state.pins = next_pins
         kiri.spawn(function()
           kiri.await("pins", "toggle", { user_id = uid, package_name = pkg })
           local pins = kiri.await("pins", "all")
