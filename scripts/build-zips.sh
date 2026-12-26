@@ -21,7 +21,9 @@ for mod_dir in sorted(p for p in root.iterdir() if p.is_dir() and not p.name.sta
         for match in req_re.findall(text):
             referenced_libs.add(match.replace(".", "/") + ".lua")
     with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for file_path in sorted(p for p in mod_dir.rglob("*") if p.is_file()):
+        for file_path in sorted(
+            p for p in mod_dir.rglob("*") if p.is_file() and p.name != "test.lua" and not p.name.endswith("_test.lua")
+        ):
             zf.write(file_path, file_path.relative_to(mod_dir).as_posix())
         for rel in sorted(referenced_libs):
             lib_path = lib_root / rel
