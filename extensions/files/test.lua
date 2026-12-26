@@ -4,6 +4,8 @@ local prefs_mod = require("prefs")
 local jobs_mod = require("jobs")
 local properties_mod = require("properties")
 local archives_mod = require("archives")
+local conflicts_mod = require("conflicts")
+local editor_mod = require("editor")
 local ext = require("init")
 
 local function names_of(list)
@@ -175,5 +177,31 @@ return {
       host.send(ext, { type = "click", id = "crumb:/" })
       t.eq(host.get_state().path, "/")
     end)
+  end,
+
+  ["all bottom sheets render using valid ui.bottom_sheet nodes"] = function(t)
+    local ed = editor_mod.render_sheet({ path = "/sdcard/a.txt", text = "hi\nworld", dirty = true })
+    t.eq(ed.type, "bottom_sheet")
+    t.eq(ed.id, "editor_sheet")
+
+    local cf = conflicts_mod.render_dialog({ source = "/a", dest = "/b", can_merge = true }, false)
+    t.eq(cf.type, "bottom_sheet")
+    t.eq(cf.id, "conflict_sheet")
+
+    local pr = properties_mod.render_sheet({
+      path = "/sdcard/a.txt",
+      mode_bits = 420,
+      entry = { entry_kind = "regular_file", size = 10, uid = 0, gid = 0, mode = 33188, mode_symbolic = "-rw-r--r--" },
+    })
+    t.eq(pr.type, "bottom_sheet")
+    t.eq(pr.id, "prop_sheet")
+
+    local ar = archives_mod.render_sheet({
+      path = "/sdcard/a.zip",
+      format = "zip",
+      entries = { { path = "hello.txt", directory = false, size = 5 } },
+    })
+    t.eq(ar.type, "bottom_sheet")
+    t.eq(ar.id, "archive_sheet")
   end,
 }
