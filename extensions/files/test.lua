@@ -81,15 +81,21 @@ return {
   end,
 
   ["prefs bookmarks and recents dedupe and enforce bounds"] = function(t)
-    t.with_host(function()
+    local valid_prefs = { get_bool = true, put_bool = true, get_str = true, put_str = true, get_json = true, put_json = true, delete = true, keys = true }
+    t.with_host(function(slice, method)
+      if slice == "prefs" and not valid_prefs[method] then
+        error("unknown prefs method: " .. tostring(method))
+      end
       return nil
-    end, function()
+    end, function(host)
       local bm = {}
       local added
       bm, added = prefs_mod.toggle_bookmark(bm, "/sdcard/A")
+      host.flush()
       t.truthy(added)
       t.truthy(prefs_mod.has_bookmark(bm, "/sdcard/A"))
       bm, added = prefs_mod.toggle_bookmark(bm, "/sdcard/A")
+      host.flush()
       t.falsy(added)
       t.eq(#bm, 0)
 
@@ -97,6 +103,7 @@ return {
       for i = 1, 25 do
         rec = prefs_mod.push_recent(rec, "/sdcard/d" .. i)
       end
+      host.flush()
       t.eq(#rec, prefs_mod.RECENTS_MAX)
       t.eq(rec[1], "/sdcard/d25")
     end)
