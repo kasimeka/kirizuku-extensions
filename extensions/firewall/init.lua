@@ -18,6 +18,7 @@ local function load_all()
     s.mobile_only_supported = fw.mobile_only_supported == true
     s.gate_on = fw.gate_on == true
     s.pinned = key_set(pins)
+    s.sort_pinned = key_set(pins)
     s.loading = false
     kiri.commit(s)
   end)
@@ -59,8 +60,8 @@ local function filtered_apps(state)
   table.sort(list, function(a, b)
     local ka = app_key(a.user_id, a.package_name)
     local kb = app_key(b.user_id, b.package_name)
-    local pa = state.pinned[ka] == true
-    local pb = state.pinned[kb] == true
+    local pa = state.sort_pinned[ka] == true
+    local pb = state.sort_pinned[kb] == true
     if pa ~= pb then
       return pa
     end
@@ -163,6 +164,7 @@ return {
       mobile_only_supported = false,
       gate_on = true,
       pinned = {},
+      sort_pinned = {},
       query = "",
       search_open = false,
       keep_in_place = keep == true,
@@ -249,6 +251,7 @@ return {
         state.filter_kind = "all"
       elseif id == "clear_pins" then
         state.pinned = {}
+        state.sort_pinned = {}
         kiri.spawn(function()
           kiri.await("pins", "clear", {})
         end)

@@ -33,6 +33,7 @@ local function refresh_all()
     s.blocked = denied
     s.loaded_blocked = copy_set(denied)
     s.pinned = pinned
+    s.sort_pinned = copy_set(pinned)
     kiri.commit(s)
   end)
 end
@@ -41,8 +42,8 @@ local function sort_apps(list, state)
   table.sort(list, function(a, b)
     local ka = app_key(a.user_id, a.package_name)
     local kb = app_key(b.user_id, b.package_name)
-    local pa = state.pinned[ka] == true
-    local pb = state.pinned[kb] == true
+    local pa = state.sort_pinned[ka] == true
+    local pb = state.sort_pinned[kb] == true
     if pa ~= pb then
       return pa
     end
@@ -146,6 +147,7 @@ return {
       blocked = {},
       loaded_blocked = {},
       pinned = {},
+      sort_pinned = {},
       selected = {},
       query = "",
       search_open = false,

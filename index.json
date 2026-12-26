@@ -19,7 +19,7 @@
     {
       "id": "appops",
       "name": "App ops",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Inspect and change per-app and per-permission operation modes",
       "asset": "appops.zip",
       "default_installed": true
@@ -27,7 +27,7 @@
     {
       "id": "autostart",
       "name": "Block autostart",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Deny RUN_ANY_IN_BACKGROUND for selected apps",
       "asset": "autostart.zip",
       "default_installed": true
@@ -59,7 +59,7 @@
     {
       "id": "firewall",
       "name": "Firewall",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Block mobile data or all network access per app and user",
       "asset": "firewall.zip",
       "default_installed": true

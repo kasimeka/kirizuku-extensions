@@ -44,6 +44,7 @@ local function load_all()
     st.apps = apps or {}
     st.ops = CURATED_OPS
     st.pins = pins or {}
+    st.sort_pins = pins or {}
     kiri.commit(st)
   end)
 end
@@ -117,7 +118,7 @@ local function render_apps_tab(state)
       filtered[#filtered + 1] = a
     end
   end
-  local ordered = sort_apps(filtered, state.sort, state.pins)
+  local ordered = sort_apps(filtered, state.sort, state.sort_pins or state.pins)
   local selecting = count_selected(state.selected) > 0
   if #ordered == 0 then
     items[#items + 1] = ui.empty({ text = q ~= "" and t("apps_no_match") or t("manage_empty") })
@@ -205,7 +206,7 @@ local function render_op_apps(state)
       filtered[#filtered + 1] = a
     end
   end
-  local ordered = sort_apps(filtered, state.sort, state.pins)
+  local ordered = sort_apps(filtered, state.sort, state.sort_pins or state.pins)
   for _, app in ipairs(ordered) do
     local k = app_key(app.user_id, app.package_name)
     local mode = state.op_modes[k] or "default"
@@ -310,6 +311,7 @@ return {
       apps = {},
       ops = {},
       pins = {},
+      sort_pins = {},
       search = "",
       search_open = false,
       op_tab_search = "",
@@ -471,6 +473,7 @@ return {
           local pins = kiri.await("pins", "all")
           local st = kiri.state()
           st.pins = pins or {}
+    st.sort_pins = pins or {}
           kiri.commit(st)
         end)
       elseif id:sub(1, 4) == "app:" then
