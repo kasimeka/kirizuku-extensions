@@ -37,6 +37,28 @@ local function answers(calls, overrides)
   end
 end
 
+local function holds(node, text)
+  if type(node) ~= "table" then
+    return node == text
+  end
+  for _, part in pairs(node) do
+    if holds(part, text) then
+      return true
+    end
+  end
+  return false
+end
+
+-- Which of the screen's cards has `text` in it, as an id or as what it says.
+local function position(items, text)
+  for i, item in ipairs(items) do
+    if holds(item, text) then
+      return i
+    end
+  end
+  return nil
+end
+
 return {
   ["a package that waits is shown with its details and installed"] = function(t)
     local calls = {}
@@ -71,12 +93,14 @@ return {
     )
   end,
 
-  ["the switch adds the app that other apps open APKs with"] = function(t)
-    local calls = {}
-    t.with_host(answers(calls, { status = { state = "installed" } }), function(host)
+  ["the shown options follow the app's details, and the folded ones follow those"] = function(t)
+    t.with_host(answers({}), function(host)
       host.mount(ext)
-      host.send(ext, { type = "change", id = "open_from_apps", value = true })
-      t.eq(host.get_state().opens_from_apps, true)
+      local items = host.view(ext).body.items
+      local details = position(items, "com.example.a")
+      t.eq(position(items, "opt_user"), details + 1)
+      t.eq(position(items, "toggle_options"), details + 2)
+      t.eq(position(items, "open_from_apps"), nil)
     end)
   end,
 
