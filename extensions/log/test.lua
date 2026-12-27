@@ -22,10 +22,8 @@ local function answers(t, calls, status)
       return t.page {
         { id = 0, time = "09:00:00", level = "error", event = "START", line = "{}", json = "{ }" },
       }
-    elseif name == "status" then
+    elseif name == "capture" then
       return status
-    elseif name == "lines" then
-      return { LINE }
     elseif name == "sessions" then
       return t.page { { name = "a.log", started_at = 0, bytes = 2048, running = false } }
     elseif name == "read" then
@@ -38,7 +36,7 @@ end
 
 return {
   ["mounts logcat viewer and renders valid screen"] = function(t)
-    t.with_host(answers(t, {}, { running = false, bytes = 0, line_count = 1 }), function(host)
+    t.with_host(answers(t, {}, { running = false, bytes = 0, lines = { LINE } }), function(host)
       host.mount(ext)
       t.eq(#host.get_state().app_entries, 1)
       t.eq(#host.get_state().capture_lines, 1)
@@ -51,7 +49,7 @@ return {
   ["a capture that stopped by itself says why once"] = function(t)
     local calls = {}
     t.with_host(
-      answers(t, calls, { running = false, bytes = 0, line_count = 0, stopped_by = "size" }),
+      answers(t, calls, { running = false, bytes = 0, lines = {}, stopped_by = "size" }),
       function(host)
         host.mount(ext)
         t.eq(host.toasts[1], "Recording stopped: it reached the size limit.")
@@ -62,7 +60,7 @@ return {
 
   ["a saved log opens, and one still written stays"] = function(t)
     local calls = {}
-    t.with_host(answers(t, calls, { running = false, bytes = 0, line_count = 0 }), function(host)
+    t.with_host(answers(t, calls, { running = false, bytes = 0, lines = {} }), function(host)
       host.mount(ext)
       host.send(ext, { type = "click", id = "session_open:1" })
       t.eq(#host.get_state().open_session_lines, 2)

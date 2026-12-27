@@ -18,6 +18,8 @@ local function answers(t, calls, set_mode)
       return { { user_id = 0, package_name = "com.example.a", mode = "ignore" } }
     elseif name == "set_mode" then
       return set_mode
+    elseif name == "set_modes" then
+      return { { user_id = 0, package_name = "com.example.a", mode = args.mode } }
     end
   end
 end
@@ -68,8 +70,12 @@ return {
       end
       t.eq(host.get_state().bulk.stage, "result")
       t.eq(host.get_state().bulk.changed, 1)
-      t.eq(calls.set_mode.op, ops[1].name)
-      t.eq(calls.set_mode.mode, "allow")
+      t.eq(host.get_state().bulk.failed, 0)
+      t.deep_eq(calls.set_modes, {
+        op = ops[1].name,
+        mode = "allow",
+        apps = { { user_id = 0, package_name = "com.example.a" } },
+      })
     end)
   end,
 }

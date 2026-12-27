@@ -19,7 +19,7 @@ local function answers(t, calls, overrides)
   local prefs = {}
   local values = {
     open = reading(2, { line(0), line(1) }),
-    poll = reading(3, { line(2) }),
+    output = reading(3, { line(2) }),
     run = { cleared = false },
     suggestions = { { label = "ls", detail = "", insert = "ls ", kind = "command" } },
     complete = "ls ",
@@ -63,6 +63,27 @@ return {
       t.eq(host.get_state().cursor, 3)
       host.send(ext, { type = "click", id = "open_history" })
       t.eq(host.get_state().history[1].command, "ls")
+    end)
+  end,
+
+  ["output is shown as it comes, without what was shown already"] = function(t)
+    local readings = { reading(3, { line(2) }), reading(5, { line(2), line(3), line(4) }) }
+    local calls = {}
+    local answer = answers(t, calls)
+    t.with_host(function(namespace, name, args)
+      if name ~= "output" then return answer(namespace, name, args) end
+      calls[#calls + 1] = args.next
+      local one = readings[#calls]
+      one.running = #calls < #readings
+      return one.running and t.more(one) or one
+    end, function(host)
+      host.mount(ext)
+      host.send(ext, { type = "change", id = "field", value = "ls" })
+      host.send(ext, { type = "click", id = "run_cmd" })
+      t.deep_eq({ calls[1], calls[2] }, { 2, 3 })
+      t.eq(#host.get_state().lines, 5)
+      t.eq(host.get_state().running, false)
+      t.eq(host.get_state().following, false)
     end)
   end,
 
