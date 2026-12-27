@@ -6,7 +6,7 @@ Extensions in this repository are versioned and updated **independently** of kir
 
 ## Structure
 
-- `index.json` — the catalog that kirizuku reads: every module, with the extension API that it is written for as `api`. Files has a repository of its own, [kiri-files](https://github.com/kasimeka/kiri-files).
+- `index.json` — the catalog that kirizuku reads: every module, with the extension API that it is written for as `api`. Files and App manager have repositories of their own, [kiri-files](https://github.com/kasimeka/kiri-files) and [kiri-app-manager](https://github.com/kasimeka/kiri-app-manager).
 - `extensions/<id>/` — each module's `manifest.lua`, `init.lua`, optional helper Lua files, and its texts in `strings/` (English and simplified Chinese).
 - `scripts/build-zips.sh` — packages each module into `dist/<id>.zip`.
 
