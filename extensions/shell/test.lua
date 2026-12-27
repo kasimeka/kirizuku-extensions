@@ -1,7 +1,14 @@
 local ext = require("init")
 
 local function reading(next, lines)
-  return { uid = 2000, running = false, shizuku_running = true, cwd = "/sdcard", next = next, lines = lines }
+  return {
+    uid = 2000,
+    running = false,
+    shizuku_running = true,
+    cwd = "/sdcard",
+    next = next,
+    lines = lines,
+  }
 end
 
 local function line(id)
@@ -16,10 +23,14 @@ local function answers(t, calls, overrides)
     run = { cleared = false },
     suggestions = { { label = "ls", detail = "", insert = "ls ", kind = "command" } },
     complete = "ls ",
-    library = t.page({
-      { command = "pm clear <package>", description = "", variables = { { name = "package", is_package = true } } },
-    }),
-    installed = t.page({ { user_id = 0, package_name = "com.example.a", label = "Alpha" } }),
+    library = t.page {
+      {
+        command = "pm clear <package>",
+        description = "",
+        variables = { { name = "package", is_package = true } },
+      },
+    },
+    installed = t.page { { user_id = 0, package_name = "com.example.a", label = "Alpha" } },
   }
   for name, value in pairs(overrides or {}) do
     values[name] = value
@@ -28,9 +39,7 @@ local function answers(t, calls, overrides)
     if namespace == "core" then
       return args and args.key or ""
     elseif namespace == "prefs" then
-      if name == "set" then
-        prefs[args.key] = args.value
-      end
+      if name == "set" then prefs[args.key] = args.value end
       return prefs[args.key]
     end
     calls[name] = args
@@ -67,7 +76,9 @@ return {
     end)
   end,
 
-  ["pasting takes the first command that was copied, and changes nothing when it is not allowed"] = function(t)
+  ["pasting takes the first command that was copied, and changes nothing when it is not allowed"] = function(
+    t
+  )
     t.with_host(answers(t, {}, { read = "\n  ls -l  \npwd\n" }), function(host)
       host.mount(ext)
       host.send(ext, { type = "click", id = "paste" })

@@ -14,9 +14,7 @@ local BUNDLE = {
 
 local function with_bundle(t, calls, finished, fn)
   t.with_host(function(namespace, name, args)
-    if namespace == "core" then
-      return args and args.key or ""
-    end
+    if namespace == "core" then return args and args.key or "" end
     calls[name] = args
     if name == "open" then
       return BUNDLE

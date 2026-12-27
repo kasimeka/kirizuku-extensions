@@ -2,15 +2,13 @@ local ext = require("init")
 
 local function answers(t, calls, status)
   return function(namespace, name, args)
-    if namespace == "core" then
-      return args and args.key or ""
-    end
+    if namespace == "core" then return args and args.key or "" end
     calls[name] = args
     if name == "launchable" then
-      return t.page({
+      return t.page {
         { package_name = "com.example.a", label = "Alpha", also_in = {} },
         { package_name = "com.example.b", label = "Beta", also_in = {} },
-      })
+      }
     elseif name == "status" then
       return status
     elseif name == "set_enabled" then
@@ -20,7 +18,13 @@ local function answers(t, calls, status)
 end
 
 local function status_of(enabled)
-  return { enabled = enabled, applied = false, has_work = true, shizuku_running = true, apps = { "com.example.b" } }
+  return {
+    enabled = enabled,
+    applied = false,
+    has_work = true,
+    shizuku_running = true,
+    apps = { "com.example.b" },
+  }
 end
 
 return {

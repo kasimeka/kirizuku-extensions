@@ -2,15 +2,18 @@ local ext = require("init")
 
 local function answers(calls, apply)
   return function(namespace, name, args)
-    if namespace == "core" then
-      return args and args.key or ""
-    end
+    if namespace == "core" then return args and args.key or "" end
     calls[name] = args
     if name == "theme" then
       return { source = "preset", dark = true, hex = "FF0000", style = "VIBRANT" }
     elseif name == "styles" then
       return {
-        { style = "VIBRANT", label = "Vibrant", roles = { primary = 1 }, palettes = { primary = { ["90"] = 1 } } },
+        {
+          style = "VIBRANT",
+          label = "Vibrant",
+          roles = { primary = 1 },
+          palettes = { primary = { ["90"] = 1 } },
+        },
       }
     elseif name == "wallpaper_seed" then
       return { hex = "00FF00", argb = 0xFF00FF00, source = "system" }
@@ -36,15 +39,19 @@ return {
   end,
 
   ["applying tells confirmed, unconfirmed and failed apart"] = function(t)
-    for _, case in ipairs({
-      { answer = { confirmed = true }, text = "Applied. The system changes its colors in a moment.", error = false },
+    for _, case in ipairs {
+      {
+        answer = { confirmed = true },
+        text = "Applied. The system changes its colors in a moment.",
+        error = false,
+      },
       {
         answer = { confirmed = false },
         text = "Written, but the setting reads back as something else. Another app may have changed it.",
         error = true,
       },
       { answer = t.fail("failed"), text = "The shell couldn’t write the setting.", error = true },
-    }) do
+    } do
       local calls = {}
       t.with_host(answers(calls, case.answer), function(host)
         host.mount(ext)

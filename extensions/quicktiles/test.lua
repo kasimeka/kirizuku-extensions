@@ -6,7 +6,12 @@ return {
     t.with_host(function(_, name, args)
       if name == "list" then
         return {
-          { component = "pkg/.TileA", label = "Tile A", enabled = false, icon_drawable = "ic_tile_shell" },
+          {
+            component = "pkg/.TileA",
+            label = "Tile A",
+            enabled = false,
+            icon_drawable = "ic_tile_shell",
+          },
         }
       end
       toggled = args

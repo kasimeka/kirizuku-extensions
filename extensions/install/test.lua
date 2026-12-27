@@ -30,7 +30,8 @@ local function answers(calls, overrides)
   end
   return function(namespace, name, args)
     if namespace == "core" then
-      return name == "shizuku_status" and { running = true, uid = 2000 } or (args and args.key or "")
+      return name == "shizuku_status" and { running = true, uid = 2000 }
+        or (args and args.key or "")
     end
     calls[name] = args
     return values[name]
@@ -38,13 +39,9 @@ local function answers(calls, overrides)
 end
 
 local function holds(node, text)
-  if type(node) ~= "table" then
-    return node == text
-  end
+  if type(node) ~= "table" then return node == text end
   for _, part in pairs(node) do
-    if holds(part, text) then
-      return true
-    end
+    if holds(part, text) then return true end
   end
   return false
 end
@@ -52,9 +49,7 @@ end
 -- Which of the screen's cards has `text` in it, as an id or as what it says.
 local function position(items, text)
   for i, item in ipairs(items) do
-    if holds(item, text) then
-      return i
-    end
+    if holds(item, text) then return i end
   end
   return nil
 end
@@ -94,7 +89,7 @@ return {
   end,
 
   ["the shown options follow the app's details, and the folded ones follow those"] = function(t)
-    t.with_host(answers({}), function(host)
+    t.with_host(answers {}, function(host)
       host.mount(ext)
       local items = host.view(ext).body.items
       local details = position(items, "com.example.a")
@@ -105,7 +100,7 @@ return {
   end,
 
   ["the install button stays below what scrolls, and becomes cancel while it runs"] = function(t)
-    t.with_host(answers({}), function(host)
+    t.with_host(answers {}, function(host)
       host.mount(ext)
       local view = host.view(ext)
       t.eq(position(view.body.items, "install_go"), nil)

@@ -4,7 +4,7 @@ local HOME = { ssid = "HomeNet", security = "wpa2", password = "secret" }
 
 local function answers(t, calls, overrides)
   local values = {
-    networks = t.page({ HOME }),
+    networks = t.page { HOME },
     status = { enabled = true, connected = "HomeNet" },
     backup_name = "wifi.json.gz",
     export_backup = { count = 1 },
@@ -38,10 +38,10 @@ return {
   end,
 
   ["the radio being off is told apart from a network that refuses"] = function(t)
-    for code, text in pairs({
+    for code, text in pairs {
       unavailable = "Wi-Fi is off. Turn it on and try again.",
       failed = "Action failed. Check the log for details.",
-    }) do
+    } do
       t.with_host(answers(t, {}, { connect = t.fail(code) }), function(host)
         host.mount(ext)
         host.send(ext, { type = "click", id = "connect:HomeNet" })

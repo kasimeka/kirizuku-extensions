@@ -2,12 +2,10 @@ local ext = require("init")
 
 local function answers(t, calls, set_mode)
   return function(namespace, name, args)
-    if namespace == "core" then
-      return args and args.key or ""
-    end
+    if namespace == "core" then return args and args.key or "" end
     calls[name] = args
     if name == "launchable" then
-      return t.page({ { package_name = "com.example.a", label = "Alpha", also_in = { 10 } } })
+      return t.page { { package_name = "com.example.a", label = "Alpha", also_in = { 10 } } }
     elseif name == "status" then
       return {
         supported = true,

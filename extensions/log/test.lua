@@ -1,23 +1,35 @@
 local ext = require("init")
 
-local LINE = { id = 0, at = 0, time = "10:00:00", level = "E", pid = 1, tag = "Tag", message = "boom", crash = true }
+local LINE = {
+  id = 0,
+  at = 0,
+  time = "10:00:00",
+  level = "E",
+  pid = 1,
+  tag = "Tag",
+  message = "boom",
+  crash = true,
+}
 
 local function answers(t, calls, status)
   return function(namespace, name, args)
     if namespace == "core" then
-      return name == "shizuku_status" and { running = true, uid = 2000 } or (args and args.key or "")
+      return name == "shizuku_status" and { running = true, uid = 2000 }
+        or (args and args.key or "")
     end
     calls[namespace .. "." .. name] = args
     if name == "entries" then
-      return t.page({ { id = 0, time = "09:00:00", level = "error", event = "START", line = "{}", json = "{ }" } })
+      return t.page {
+        { id = 0, time = "09:00:00", level = "error", event = "START", line = "{}", json = "{ }" },
+      }
     elseif name == "status" then
       return status
     elseif name == "lines" then
       return { LINE }
     elseif name == "sessions" then
-      return t.page({ { name = "a.log", started_at = 0, bytes = 2048, running = false } })
+      return t.page { { name = "a.log", started_at = 0, bytes = 2048, running = false } }
     elseif name == "read" then
-      return t.page({ LINE, LINE })
+      return t.page { LINE, LINE }
     elseif name == "delete" then
       return t.fail("failed")
     end
@@ -38,11 +50,14 @@ return {
 
   ["a capture that stopped by itself says why once"] = function(t)
     local calls = {}
-    t.with_host(answers(t, calls, { running = false, bytes = 0, line_count = 0, stopped_by = "size" }), function(host)
-      host.mount(ext)
-      t.eq(host.toasts[1], "Recording stopped: it reached the size limit.")
-      t.truthy(calls["logcat.dismiss_stop"])
-    end)
+    t.with_host(
+      answers(t, calls, { running = false, bytes = 0, line_count = 0, stopped_by = "size" }),
+      function(host)
+        host.mount(ext)
+        t.eq(host.toasts[1], "Recording stopped: it reached the size limit.")
+        t.truthy(calls["logcat.dismiss_stop"])
+      end
+    )
   end,
 
   ["a saved log opens, and one still written stays"] = function(t)

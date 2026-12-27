@@ -1,7 +1,13 @@
 local ext = require("init")
 
 local ALPHA = "0:com.example.a"
-local STATUS = { supported = true, mobile_only_supported = true, gate_on = true, chain_on = true, blocked_count = 1 }
+local STATUS = {
+  supported = true,
+  mobile_only_supported = true,
+  gate_on = true,
+  chain_on = true,
+  blocked_count = 1,
+}
 
 local function answers(t, calls, overrides)
   return function(namespace, name, args)
@@ -9,15 +15,19 @@ local function answers(t, calls, overrides)
     if overrides and overrides[name] ~= nil then
       return overrides[name]
     elseif namespace == "apps" then
-      return t.page({ { user_id = 0, package_name = "com.example.a", label = "Alpha", system = false } })
+      return t.page {
+        { user_id = 0, package_name = "com.example.a", label = "Alpha", system = false },
+      }
     elseif namespace == "pins" then
-      return t.page({})
+      return t.page {}
     elseif namespace == "prefs" then
       return true
     elseif name == "status" then
       return STATUS
     elseif name == "rules" then
-      return t.page({ { user_id = 0, package_name = "com.example.a", blocked = true, mobile_only = false } })
+      return t.page {
+        { user_id = 0, package_name = "com.example.a", blocked = true, mobile_only = false },
+      }
     end
   end
 end
@@ -41,7 +51,10 @@ return {
     t.with_host(answers(t, calls), function(host)
       host.mount(ext)
       host.send(ext, { type = "change", id = "scope:" .. ALPHA, value = "mobile" })
-      t.deep_eq(calls.set_mobile_only, { user_id = 0, package_name = "com.example.a", mobile_only = true })
+      t.deep_eq(
+        calls.set_mobile_only,
+        { user_id = 0, package_name = "com.example.a", mobile_only = true }
+      )
       t.eq(host.get_state().mobile_only[ALPHA], true)
     end)
   end,

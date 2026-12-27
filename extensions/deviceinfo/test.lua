@@ -11,7 +11,11 @@ local SNAPSHOT = {
     current_ua = -1500,
   },
   drain = { { component = "scrn", mah = 12.34 } },
-  history = { { level = 90, temperature_c = 30.5 }, { level = 80 }, { level = 80, temperature_c = 33.0 } },
+  history = {
+    { level = 90, temperature_c = 30.5 },
+    { level = 80 },
+    { level = 80, temperature_c = 33.0 },
+  },
   system = {
     model = "Pixel",
     android = "16",
@@ -26,7 +30,14 @@ local SNAPSHOT = {
   thermal = { { name = "gpuss-0", temperature_c = 41.0 } },
   thermal_total = 30,
   cpu = { load = { 1.5, 0.5, 0.1 }, processes = { { name = "system_server", percent = 3.0 } } },
-  shizuku = { running = true, uid = 2000, start_method = "adb", transport = "tls", watchdog = true, hiding_held = {} },
+  shizuku = {
+    running = true,
+    uid = 2000,
+    start_method = "adb",
+    transport = "tls",
+    watchdog = true,
+    hiding_held = {},
+  },
 }
 
 local function shown_text(node, out)
@@ -43,14 +54,12 @@ end
 return {
   ["the snapshot's numbers are shown as people read them"] = function(t)
     t.with_host(function(namespace, name, args)
-      if namespace == "device" and name == "snapshot" then
-        return SNAPSHOT
-      end
+      if namespace == "device" and name == "snapshot" then return SNAPSHOT end
       return args and args.key or ""
     end, function(host)
       host.mount(ext)
       local shown = shown_text(host.view(ext), {})
-      for _, expected in ipairs({
+      for _, expected in ipairs {
         "80%",
         "Discharging · Not plugged in",
         "4.012 V",
@@ -67,7 +76,7 @@ return {
         "3.0%",
         "Running as uid 2000",
         "Nothing",
-      }) do
+      } do
         t.truthy(shown[expected], expected)
       end
     end)
@@ -75,7 +84,8 @@ return {
 
   ["a snapshot that fails says why"] = function(t)
     t.with_host(function(namespace, _, args)
-      return namespace == "device" and t.fail("failed", "no battery service") or (args and args.key or "")
+      return namespace == "device" and t.fail("failed", "no battery service")
+        or (args and args.key or "")
     end, function(host)
       host.mount(ext)
       t.eq(host.view(ext).type, "screen")

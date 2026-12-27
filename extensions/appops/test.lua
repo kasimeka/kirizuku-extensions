@@ -6,13 +6,14 @@ local ALPHA = "0:com.example.a"
 local function answers(t, calls, set_mode)
   return function(namespace, name, args)
     if namespace == "core" then
-      return name == "shizuku_status" and { running = true, uid = 2000 } or (args and args.key or "")
+      return name == "shizuku_status" and { running = true, uid = 2000 }
+        or (args and args.key or "")
     end
     calls[name] = args
     if name == "copies" then
-      return t.page({ { user_id = 0, package_name = "com.example.a", label = "Alpha" } })
+      return t.page { { user_id = 0, package_name = "com.example.a", label = "Alpha" } }
     elseif name == "list" then
-      return t.page({})
+      return t.page {}
     elseif name == "modes" then
       return { { user_id = 0, package_name = "com.example.a", mode = "ignore" } }
     elseif name == "set_mode" then
@@ -36,9 +37,15 @@ return {
     t.with_host(answers(t, calls, t.fail("failed")), function(host)
       host.mount(ext)
       host.send(ext, { type = "click", id = "open_op:1" })
-      t.deep_eq(calls.modes, { op = ops[1].name, apps = { { user_id = 0, package_name = "com.example.a" } } })
+      t.deep_eq(
+        calls.modes,
+        { op = ops[1].name, apps = { { user_id = 0, package_name = "com.example.a" } } }
+      )
       t.eq(host.get_state().op_modes[ALPHA], "ignore")
-      host.send(ext, { type = "change", id = "setmode|" .. ops[1].name .. "|" .. ALPHA, value = "deny" })
+      host.send(
+        ext,
+        { type = "change", id = "setmode|" .. ops[1].name .. "|" .. ALPHA, value = "deny" }
+      )
       t.eq(calls.set_mode.mode, "deny")
       t.eq(host.get_state().op_modes[ALPHA], "ignore")
       t.eq(host.toasts[1], "Android refused this. Nothing changed.")
@@ -49,14 +56,14 @@ return {
     local calls = {}
     t.with_host(answers(t, calls), function(host)
       host.mount(ext)
-      for _, event in ipairs({
+      for _, event in ipairs {
         { type = "long_click", id = "sel_toggle:" .. ALPHA },
         { type = "click", id = "bulk_open" },
         { type = "click", id = "bulk_op:1" },
         { type = "change", id = "bulk_mode", value = "allow" },
         { type = "click", id = "bulk_choose:confirm" },
         { type = "click", id = "bulk_confirm:confirm" },
-      }) do
+      } do
         host.send(ext, event)
       end
       t.eq(host.get_state().bulk.stage, "result")

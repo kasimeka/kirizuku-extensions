@@ -6,7 +6,13 @@ return {
     t.with_host(function(namespace, name, args)
       if namespace == "ringer" and name == "status" then
         calls = calls + 1
-        return { supported = true, enabled = true, locked = false, has_work = true, shizuku_running = true }
+        return {
+          supported = true,
+          enabled = true,
+          locked = false,
+          has_work = true,
+          shizuku_running = true,
+        }
       end
       return args and args.key or ""
     end, function(host)

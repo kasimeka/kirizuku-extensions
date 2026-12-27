@@ -9,15 +9,15 @@ local function answers(t, calls, gate)
     end
     calls[name] = args
     if name == "installed" then
-      return t.page({ { user_id = 0, package_name = "com.example.a", label = "Alpha" } })
+      return t.page { { user_id = 0, package_name = "com.example.a", label = "Alpha" } }
     elseif name == "denied" then
-      return t.page({ { user_id = 0, package_name = "com.example.a" } })
+      return t.page { { user_id = 0, package_name = "com.example.a" } }
     elseif name == "status" then
       return { op = "RUN_ANY_IN_BACKGROUND", gate_on = gate.on, blocked_count = 1 }
     elseif name == "set_gate" then
       gate.on = args.enabled
     elseif name == "list" then
-      return t.page({})
+      return t.page {}
     end
   end
 end

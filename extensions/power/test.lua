@@ -2,9 +2,7 @@ local ext = require("init")
 
 local function answers(calls, answer)
   return function(namespace, name, args)
-    if namespace == "core" then
-      return { running = true, uid = 2000 }
-    end
+    if namespace == "core" then return { running = true, uid = 2000 } end
     calls[#calls + 1] = { name = name, args = args }
     return answer
   end
