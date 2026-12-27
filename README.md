@@ -18,4 +18,4 @@ Set `default_installed = false` in a module's `index.json` entry (and `manifest.
 
 Raise the version in `manifest.lua` and `index.json`, then push a `v*` tag. The workflow builds the packages and attaches them to the release.
 
-Kirizuku before 2.3.0 runs only the extensions it has: these packages need extension API v3, and are not called `.zip` so that it does not offer them.
+Kirizuku before 2.5.0 runs only the extensions it has: these packages need extension API v4, and are not called `.zip` so that it does not offer them.

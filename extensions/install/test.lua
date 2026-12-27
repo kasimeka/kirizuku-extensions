@@ -104,6 +104,28 @@ return {
     end)
   end,
 
+  ["the install button stays below what scrolls, and becomes cancel while it runs"] = function(t)
+    t.with_host(answers({}), function(host)
+      host.mount(ext)
+      local view = host.view(ext)
+      t.eq(position(view.body.items, "install_go"), nil)
+      t.eq(view.bottom_bar.buttons[1].id, "install_go")
+      t.eq(view.bottom_bar.buttons[1].enabled, true)
+      host.send(ext, { type = "click", id = "install_go" })
+      view = host.view(ext)
+      t.eq(view.bottom_bar.child.error, true)
+      host.get_state().running = true
+      t.eq(host.view(ext).bottom_bar.buttons[1].id, "install_cancel")
+    end)
+  end,
+
+  ["without a package there is nothing to install"] = function(t)
+    t.with_host(answers({}, { take_inbox = { packages = {}, unread = {} } }), function(host)
+      host.mount(ext)
+      t.eq(host.view(ext).bottom_bar.buttons[1].enabled, false)
+    end)
+  end,
+
   ["options are saved as the host reads them"] = function(t)
     local calls = {}
     t.with_host(answers(calls), function(host)

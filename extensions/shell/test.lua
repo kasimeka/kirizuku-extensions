@@ -67,6 +67,29 @@ return {
     end)
   end,
 
+  ["pasting takes the first command that was copied, and changes nothing when it is not allowed"] = function(t)
+    t.with_host(answers(t, {}, { read = "\n  ls -l  \npwd\n" }), function(host)
+      host.mount(ext)
+      host.send(ext, { type = "click", id = "paste" })
+      t.eq(host.get_state().field, "ls -l")
+    end)
+    t.with_host(answers(t, {}, { read = t.fail("denied") }), function(host)
+      host.mount(ext)
+      host.send(ext, { type = "change", id = "field", value = "id" })
+      host.send(ext, { type = "click", id = "paste" })
+      t.eq(host.get_state().field, "id")
+    end)
+  end,
+
+  ["the app's own search button shows only while the output is searched"] = function(t)
+    t.with_host(answers(t, {}), function(host)
+      host.mount(ext)
+      t.eq(host.view(ext).top_bar.search_id, nil)
+      host.send(ext, { type = "click", id = "search_open" })
+      t.eq(host.view(ext).top_bar.search_id, "search_query")
+    end)
+  end,
+
   ["the library fills in a package that is picked"] = function(t)
     t.with_host(answers(t, {}), function(host)
       host.mount(ext)
