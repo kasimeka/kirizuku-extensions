@@ -6,7 +6,7 @@
       "version": "1.1.1",
       "api": 4,
       "description": "Toggle accessibility services and keep locked ones enabled",
-      "asset": "accessibility.kiri",
+      "asset": "accessibility.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -21,7 +21,7 @@
       "version": "1.2.1",
       "api": 4,
       "description": "Launch hidden activities, save favorites, and build or send intents",
-      "asset": "activities.kiri",
+      "asset": "activities.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -36,7 +36,7 @@
       "version": "1.2.1",
       "api": 4,
       "description": "Inspect and change per-app and per-permission operation modes",
-      "asset": "appops.kiri",
+      "asset": "appops.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -51,7 +51,7 @@
       "version": "1.2.1",
       "api": 4,
       "description": "Deny RUN_ANY_IN_BACKGROUND for selected apps",
-      "asset": "autostart.kiri",
+      "asset": "autostart.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -66,7 +66,7 @@
       "version": "1.2.1",
       "api": 4,
       "description": "Battery, health, history charts, thermal zones, CPU, and Shizuku diagnostics",
-      "asset": "deviceinfo.kiri",
+      "asset": "deviceinfo.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -81,7 +81,7 @@
       "version": "1.1.1",
       "api": 4,
       "description": "Override screen resolution, density, and refresh rate bounds",
-      "asset": "display.kiri",
+      "asset": "display.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -96,7 +96,7 @@
       "version": "1.2.1",
       "api": 4,
       "description": "Block mobile data or all network access per app and user",
-      "asset": "firewall.kiri",
+      "asset": "firewall.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -111,7 +111,7 @@
       "version": "1.1.1",
       "api": 4,
       "description": "Hold HWUI force dark switches while selected apps are in front",
-      "asset": "forcedark.kiri",
+      "asset": "forcedark.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -126,7 +126,7 @@
       "version": "1.4.0",
       "api": 4,
       "description": "Inspect and install APK and split APK bundles with custom pm options",
-      "asset": "install.kiri",
+      "asset": "install.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -141,7 +141,7 @@
       "version": "1.1.1",
       "api": 4,
       "description": "View app logs, stream live logcat capture, and share saved sessions",
-      "asset": "log.kiri",
+      "asset": "log.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -156,7 +156,7 @@
       "version": "1.1.1",
       "api": 4,
       "description": "Combine APKS, APKM, or XAPK bundles into one signed APK",
-      "asset": "mergesplits.kiri",
+      "asset": "mergesplits.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -171,7 +171,7 @@
       "version": "1.2.1",
       "api": 4,
       "description": "Customize Material You seed color and platform palette style",
-      "asset": "monet.kiri",
+      "asset": "monet.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -186,7 +186,7 @@
       "version": "1.1.1",
       "api": 4,
       "description": "Reboot, recovery, bootloader, shut down, or turn off the screen",
-      "asset": "power.kiri",
+      "asset": "power.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -201,7 +201,7 @@
       "version": "1.2.1",
       "api": 4,
       "description": "Android/MIUI performance modes, CPU frequency caps, thermal telemetry, and sconfig",
-      "asset": "powerthermal.kiri",
+      "asset": "powerthermal.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -216,7 +216,7 @@
       "version": "1.1.2",
       "api": 4,
       "description": "Choose which kiri Quick Settings tiles appear in the system picker",
-      "asset": "quicktiles.kiri",
+      "asset": "quicktiles.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -231,7 +231,7 @@
       "version": "1.1.1",
       "api": 4,
       "description": "Keep ringer mode unchanged while locked (Android 15+)",
-      "asset": "ringerlock.kiri",
+      "asset": "ringerlock.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -246,7 +246,7 @@
       "version": "1.1.1",
       "api": 4,
       "description": "Per-app orientation override (Auto, Portrait, Landscape)",
-      "asset": "rotation.kiri",
+      "asset": "rotation.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -261,7 +261,7 @@
       "version": "1.4.0",
       "api": 4,
       "description": "Interactive Shizuku shell with history, bookmarks, library, and autocomplete",
-      "asset": "shell.kiri",
+      "asset": "shell.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
@@ -276,7 +276,7 @@
       "version": "1.1.1",
       "api": 4,
       "description": "View saved Wi-Fi passwords, connect, forget, and back up/restore networks",
-      "asset": "wifipasswords.kiri",
+      "asset": "wifipasswords.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
