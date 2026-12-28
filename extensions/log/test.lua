@@ -20,8 +20,10 @@ local function answers(t, calls, status)
     calls[namespace .. "." .. name] = args
     if name == "entries" then
       return t.page {
-        { id = 0, time = "09:00:00", level = "error", event = "START", line = "{}", json = "{ }" },
+        { id = "1 START", time = "09:00:00", level = "error", event = "START", line = "started" },
       }
+    elseif name == "json" then
+      return "{ }"
     elseif name == "capture" then
       return status
     elseif name == "sessions" then
@@ -36,12 +38,15 @@ end
 
 return {
   ["mounts logcat viewer and renders valid screen"] = function(t)
-    t.with_host(answers(t, {}, { running = false, bytes = 0, lines = { LINE } }), function(host)
+    local calls = {}
+    t.with_host(answers(t, calls, { running = false, bytes = 0, lines = {} }), function(host)
       host.mount(ext)
       t.eq(#host.get_state().app_entries, 1)
-      t.eq(#host.get_state().capture_lines, 1)
+      -- Any other would wake it for every line.
+      t.eq(calls["logcat.capture"].limit, 0)
       t.eq(host.view(ext).type, "screen")
       host.send(ext, { type = "click", id = "record:1" })
+      t.eq(calls["app_log.json"].id, "1 START")
       t.eq(host.view(ext).dialog.content.text, "{ }")
     end)
   end,
