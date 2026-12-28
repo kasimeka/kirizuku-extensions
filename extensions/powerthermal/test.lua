@@ -22,7 +22,7 @@ end
 
 local function answers(calls, overrides)
   return function(namespace, name, args)
-    if namespace == "core" then return name ~= "sleep" and (args and args.key or "") or false end
+    if namespace == "core" then return args and args.key or "" end
     calls[name] = args
     return overrides[name] or telemetry("balanced")
   end

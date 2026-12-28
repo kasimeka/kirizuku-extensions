@@ -200,14 +200,15 @@ local function render_saved_tab(state)
       },
     }
   end
-  local items = {}
-  for i, s in ipairs(state.sessions or {}) do
+  local sessions = state.sessions or {}
+  local function session_row(i)
+    local s = sessions[i]
     local scope = s.package_name or t("log_capture_device")
     local supporting = scope
       .. " · "
       .. size_text(s.bytes or 0)
       .. (s.running and (" · " .. t("log_session_running")) or "")
-    items[#items + 1] = ui.segmented_card {
+    return ui.segmented_card {
       child = ui.list_item {
         id = "session_open:" .. i,
         headline = s.name,
@@ -221,8 +222,12 @@ local function render_saved_tab(state)
       },
     }
   end
-  if #items == 0 then items[#items + 1] = ui.empty { text = t("log_empty") } end
-  return ui.list { items = items }
+  return ui.rows {
+    id = "sessions",
+    head = #sessions == 0 and { ui.empty { text = t("log_empty") } } or nil,
+    count = #sessions,
+    row = session_row,
+  }
 end
 
 return {
@@ -301,8 +306,14 @@ return {
         end)
       elseif id:sub(1, 7) == "record:" then
         local entry = state.app_entries[tonumber(id:sub(8))]
-        local json = entry and kiri.value(kiri.app_log.json { id = entry.id })
-        state.selected_record = json and { event = entry.event, json = json }
+        if entry then
+          kiri.latest("record", function()
+            local json = kiri.value(kiri.app_log.json { id = entry.id })
+            local st = kiri.state()
+            st.selected_record = json and { event = entry.event, json = json }
+            kiri.commit(st)
+          end)
+        end
       elseif id == "record_dlg:dismiss" then
         state.selected_record = nil
       elseif id == "cap_start" then
@@ -416,23 +427,33 @@ return {
           icon = "outlined.phone_android",
         },
       }
+      local shown = {}
       for i, app in ipairs(state.picker_apps or {}) do
         if
           q == ""
           or (app.label or ""):lower():find(q, 1, true) ~= nil
           or (app.package_name or ""):lower():find(q, 1, true) ~= nil
         then
-          picker_items[#picker_items + 1] = ui.list_item {
-            id = "pick_app:" .. i,
-            headline = app.label,
-            supporting = app.package_name,
-          }
+          shown[#shown + 1] = i
         end
       end
       dialog = ui.cancel_dialog {
         id = "picker_dlg",
         title = t("log_capture_choose"),
-        content = ui.list { items = picker_items, spacing_dp = 4 },
+        content = ui.rows {
+          id = "picker_apps",
+          spacing_dp = 4,
+          head = picker_items,
+          count = #shown,
+          row = function(index)
+            local app = state.picker_apps[shown[index]]
+            return ui.list_item {
+              id = "pick_app:" .. shown[index],
+              headline = app.label,
+              supporting = app.package_name,
+            }
+          end,
+        },
       }
     end
 
