@@ -21,6 +21,13 @@ local function answers(t, calls, overrides)
   end
 end
 
+-- Answers the file picker that `kiri[picker]` opens with `uri`, until `t.with_host` puts the real one back.
+local function pick(picker, uri)
+  kiri[picker] = function()
+    return uri
+  end
+end
+
 return {
   ["loads wifi networks and renders valid screen"] = function(t)
     local calls = {}
@@ -70,9 +77,7 @@ return {
   ["an encrypted backup asks for its password and is then read"] = function(t)
     local calls = {}
     t.with_host(answers(t, calls, { import_backup = { state = "needs_password" } }), function(host)
-      kiri.pick_open_document = function()
-        return "content://picked"
-      end
+      pick("pick_open_document", "content://picked")
       host.mount(ext)
       host.send(ext, { type = "click", id = "import" })
       t.deep_eq(host.get_state().dialog, { kind = "import_password", uri = "content://picked" })
@@ -84,9 +89,7 @@ return {
   ["a backup without a password is written without one"] = function(t)
     local calls = {}
     t.with_host(answers(t, calls), function(host)
-      kiri.pick_create_document = function()
-        return "content://target"
-      end
+      pick("pick_create_document", "content://target")
       host.mount(ext)
       host.send(ext, { type = "change", id = "export_pw:confirm", value = "" })
       t.deep_eq(calls.export_backup, { uri = "content://target", compressed = true })
