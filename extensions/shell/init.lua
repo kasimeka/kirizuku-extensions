@@ -170,7 +170,8 @@ local function init_shell()
     local reading = kiri.value(kiri.shell.open())
     local hist = store.history_list()
     local st = kiri.state()
-    if reading then
+    -- Output that was followed meanwhile can be newer.
+    if reading and reading.next >= st.cursor then
       st.lines = reading.lines
       apply_reading(st, reading)
     end

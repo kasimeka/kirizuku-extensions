@@ -87,6 +87,30 @@ return {
     end)
   end,
 
+  ["an opening that answers after newer output does not take the screen back"] = function(t)
+    local calls = {}
+    local waiting ---@type thread?
+    local answer = answers(t, calls)
+    t.with_host(function(namespace, name, args)
+      if name == "open" and calls.run then
+        waiting = coroutine.running()
+        coroutine.yield()
+      end
+      return answer(namespace, name, args)
+    end, function(host)
+      host.mount(ext)
+      host.send(ext, { type = "change", id = "field", value = "ls" })
+      calls.run = {}
+      host.send(ext, { type = "resume" })
+      host.send(ext, { type = "click", id = "run_cmd" })
+      t.eq(host.get_state().cursor, 3)
+      assert(coroutine.resume(assert(waiting)))
+      t.eq(host.get_state().cursor, 3)
+      t.eq(#host.get_state().lines, 3)
+      t.eq(host.get_state().history[1].command, "ls")
+    end)
+  end,
+
   ["a refused command stays in the field"] = function(t)
     t.with_host(answers(t, {}, { run = t.fail("denied", "not allowed") }), function(host)
       host.mount(ext)
