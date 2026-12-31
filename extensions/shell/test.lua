@@ -163,6 +163,28 @@ return {
     end)
   end,
 
+  ["more saved commands than an element can hold are listed"] = function(t)
+    local saved = {}
+    for i = 1, 300 do
+      saved[i] = { id = "bm_" .. i, name = "command " .. i, command = "echo " .. i, added_at = i }
+    end
+    local answer = answers(t, {})
+    t.with_host(function(namespace, name, args)
+      if name == "get" and args.key == "bookmarks" then return saved end
+      return answer(namespace, name, args)
+    end, function(host)
+      host.mount(ext)
+      host.send(ext, { type = "click", id = "open_bookmarks" })
+      local content = host.view(ext).sheet.content
+      t.eq(content.total, 300)
+      t.eq(content.items[1].headline, "command 1")
+      host.send(ext, { type = "click", id = "bm_del:1" })
+      content = host.view(ext).sheet.content
+      t.eq(content.total, 301)
+      t.eq(content.items[2].id, "bm_use:1")
+    end)
+  end,
+
   ["the library fills in a package that is picked"] = function(t)
     t.with_host(answers(t, {}), function(host)
       host.mount(ext)

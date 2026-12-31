@@ -699,9 +699,9 @@ return {
         content = ui.list { items = rows, spacing_dp = 4 },
       }
     elseif state.sheet == "bookmarks" then
-      local rows = {}
+      local head = {}
       if state.undo_bookmark then
-        rows[#rows + 1] = ui.row {
+        head[#head + 1] = ui.row {
           children = {
             ui.note { text = t("log_session_deleted", state.undo_bookmark.name) },
             ui.button { id = "bm_undo", label = t("action_undo"), quiet = true },
@@ -709,26 +709,31 @@ return {
         }
       end
       if #(state.bookmarks or {}) == 0 then
-        rows[#rows + 1] = ui.empty { text = t("shell_bookmark_empty") }
-      else
-        for i, b in ipairs(state.bookmarks) do
-          rows[#rows + 1] = ui.list_item {
-            id = "bm_use:" .. i,
-            headline = b.name,
-            supporting = b.command,
-            action_id = "bm_run:" .. i,
-            action_icon = "outlined.play_arrow",
-            action_label = t("run"),
-            action2_id = "bm_del:" .. i,
-            action2_icon = "outlined.delete_outline",
-            action2_label = t("delete"),
-          }
-        end
+        head[#head + 1] = ui.empty { text = t("shell_bookmark_empty") }
       end
       sheet = ui.bottom_sheet {
         id = "sheet",
         title = t("saved"),
-        content = ui.list { items = rows, spacing_dp = 4 },
+        content = ui.rows {
+          id = "bookmarks",
+          spacing_dp = 4,
+          head = head,
+          count = #(state.bookmarks or {}),
+          row = function(index)
+            local b = state.bookmarks[index]
+            return ui.list_item {
+              id = "bm_use:" .. index,
+              headline = b.name,
+              supporting = b.command,
+              action_id = "bm_run:" .. index,
+              action_icon = "outlined.play_arrow",
+              action_label = t("run"),
+              action2_id = "bm_del:" .. index,
+              action2_icon = "outlined.delete_outline",
+              action2_label = t("delete"),
+            }
+          end,
+        },
       }
     elseif state.sheet == "library" then
       local rows = {
