@@ -37,6 +37,23 @@ return {
     end)
   end,
 
+  ["more networks than an element can hold are listed and searched"] = function(t)
+    local saved = {}
+    for i = 1, 300 do
+      saved[i] = { ssid = "Net" .. i, security = "open" }
+    end
+    t.with_host(answers(t, {}, { networks = t.page(saved) }), function(host)
+      host.mount(ext)
+      local body = host.view(ext).body
+      t.eq(body.total, 300)
+      t.eq(body.items[1].child.children[1].headline, "Net1")
+      host.send(ext, { type = "change", id = "search", value = "net300" })
+      body = host.view(ext).body
+      t.eq(body.total, 1)
+      t.eq(body.items[1].child.children[1].headline, "Net300")
+    end)
+  end,
+
   ["the radio being off is told apart from a network that refuses"] = function(t)
     for code, text in pairs {
       unavailable = "Wi-Fi is off. Turn it on and try again.",
