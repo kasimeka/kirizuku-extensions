@@ -206,7 +206,6 @@ return {
       history = {},
       history_idx = nil,
       bookmarks = {},
-      bookmark_sort_newest = true,
       library = {},
       library_query = "",
       sheet = nil,
@@ -439,8 +438,6 @@ return {
             kiri.commit(st)
           end)
         end
-      elseif id == "bm_sort" then
-        state.bookmark_sort_newest = not state.bookmark_sort_newest
       elseif id == "bm_undo" and state.undo_bookmark then
         local b = state.undo_bookmark
         state.undo_bookmark = nil
@@ -702,10 +699,6 @@ return {
       }
     elseif state.sheet == "bookmarks" then
       local rows = {}
-      if #(state.bookmarks or {}) > 1 then
-        rows[#rows + 1] =
-          ui.button { id = "bm_sort", label = t("shell_bookmark_sort_newest"), quiet = true }
-      end
       if state.undo_bookmark then
         rows[#rows + 1] = ui.row {
           children = {

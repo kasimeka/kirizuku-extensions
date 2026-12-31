@@ -122,6 +122,23 @@ return {
     end)
   end,
 
+  ["the saved commands are listed newest first, with nothing above them"] = function(t)
+    t.with_host(answers(t, {}), function(host)
+      host.mount(ext)
+      for _, command in ipairs { "ls", "pwd" } do
+        host.send(ext, { type = "change", id = "field", value = command })
+        host.send(ext, { type = "click", id = "bookmark_add" })
+        host.send(ext, { type = "change", id = "bm_save:confirm", value = command })
+      end
+      host.send(ext, { type = "click", id = "open_bookmarks" })
+      local shown = {}
+      for i, row in ipairs(host.view(ext).sheet.content.items) do
+        shown[i] = row.headline or row.id
+      end
+      t.deep_eq(shown, { "pwd", "ls" })
+    end)
+  end,
+
   ["the library fills in a package that is picked"] = function(t)
     t.with_host(answers(t, {}), function(host)
       host.mount(ext)
