@@ -110,13 +110,13 @@
       "name": "Power",
       "version": "1.4.0",
       "api": 6,
-      "description": "Reboot, recovery, bootloader, shut down, or turn off the screen",
+      "description": "Reboot, recovery, bootloader, shut down, or turn off the screen. With root, also soft reboot and System UI",
       "asset": "power.zip",
       "default_installed": true,
       "translations": {
         "zh-Hans": {
           "name": "电源",
-          "description": "重启、进入 Recovery 或 Bootloader、关机或关闭屏幕"
+          "description": "重启、进入 Recovery 或 Bootloader、关机或关闭屏幕；以 root 运行时还可软重启和重启系统界面"
         }
       }
     },
