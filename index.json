@@ -108,7 +108,7 @@
     {
       "id": "power",
       "name": "Power",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "api": 6,
       "description": "Reboot, recovery, bootloader, shut down, or turn off the screen",
       "asset": "power.zip",
