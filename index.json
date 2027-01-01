@@ -18,7 +18,7 @@
     {
       "id": "activities",
       "name": "Activities",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "api": 6,
       "description": "Launch hidden activities, save favorites, and build or send intents",
       "asset": "activities.zip",
@@ -33,7 +33,7 @@
     {
       "id": "autostart",
       "name": "Block autostart",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "api": 6,
       "description": "Deny RUN_ANY_IN_BACKGROUND for selected apps",
       "asset": "autostart.zip",
@@ -168,7 +168,7 @@
     {
       "id": "shell",
       "name": "Shell",
-      "version": "1.6.1",
+      "version": "1.6.2",
       "api": 6,
       "description": "Interactive Shizuku shell with history, bookmarks, library, and autocomplete",
       "asset": "shell.zip",

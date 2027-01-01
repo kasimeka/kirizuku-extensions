@@ -22,7 +22,36 @@ local function answers(t, calls, gate)
   end
 end
 
+local function rows_of(screen)
+  local ids = {}
+  for _, item in ipairs(screen.body.items) do
+    if item.type == "app_row" then ids[#ids + 1] = item.id end
+  end
+  return ids
+end
+
 return {
+  ["a chip for each user filters the list, and a user who is gone leaves it whole"] = function(t)
+    local apps = {
+      { user_id = 0, package_name = "com.example.a", label = "Alpha", user_name = "Owner" },
+      { user_id = 10, package_name = "com.example.a", label = "Alpha", user_name = "Work" },
+    }
+    local basic = answers(t, {}, { on = true })
+    local function reply(namespace, name, args)
+      if name == "installed" then return t.page(apps) end
+      return basic(namespace, name, args)
+    end
+    t.with_host(reply, function(host)
+      host.mount(ext)
+      t.deep_eq(rows_of(host.view(ext)), { "app:0:com.example.a", "app:10:com.example.a" })
+      host.send(ext, { type = "click", id = "user:10" })
+      t.deep_eq(rows_of(host.view(ext)), { "app:10:com.example.a" })
+      apps = { apps[1] }
+      host.send(ext, { type = "resume" })
+      t.deep_eq(rows_of(host.view(ext)), { "app:0:com.example.a" })
+    end)
+  end,
+
   ["loads apps and denied autostart state and renders valid screen"] = function(t)
     local calls = {}
     t.with_host(answers(t, calls, { on = true }), function(host)

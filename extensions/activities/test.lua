@@ -33,7 +33,35 @@ local function answers(t, calls, overrides)
   end
 end
 
+local function rows_of(screen)
+  local ids = {}
+  for _, item in ipairs(screen.tabs.items[1].content.items) do
+    if item.type == "app_row" then ids[#ids + 1] = item.id end
+  end
+  return ids
+end
+
 return {
+  ["a tap on a user's chip shows their apps alone, and a second brings all back"] = function(t)
+    local work = {
+      package_name = "com.example.a",
+      user_id = 10,
+      own_user = false,
+      user_name = "Work",
+      user_state = "running",
+      label = "Alpha",
+      activity_count = 1,
+    }
+    t.with_host(answers(t, {}, { apps = t.page { SETTINGS, work } }), function(host)
+      host.mount(ext)
+      t.deep_eq(rows_of(host.view(ext)), { "app:1", "app:2" })
+      host.send(ext, { type = "click", id = "user:10" })
+      t.deep_eq(rows_of(host.view(ext)), { "app:2" })
+      host.send(ext, { type = "click", id = "user:10" })
+      t.deep_eq(rows_of(host.view(ext)), { "app:1", "app:2" })
+    end)
+  end,
+
   ["an app's activities open and say why one does not"] = function(t)
     local calls = {}
     t.with_host(answers(t, calls, { launch = t.fail("not_found") }), function(host)
