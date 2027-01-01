@@ -123,7 +123,7 @@
     {
       "id": "powerthermal",
       "name": "Performance & throttling",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "api": 6,
       "description": "Android/MIUI performance modes, CPU frequency caps, thermal telemetry, and sconfig",
       "asset": "powerthermal.zip",
